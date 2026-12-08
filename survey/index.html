@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>五十歲以後的日子，您最在意什麼？</title>
+<meta name="description" content="全人健康自主管理推廣協會｜不記名，約三分鐘。">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="五十歲以後的日子，您最在意什麼？">
+<meta property="og:description" content="全人健康自主管理推廣協會｜不記名，約三分鐘">
+<meta property="og:image" content="https://healthselfmanage.org.tw/assets/logo.jpg">
+<meta property="og:url" content="https://healthselfmanage.org.tw/survey/">
+<link rel="icon" type="image/jpeg" href="../assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+  /* 版面：單欄手機優先；題目一題一張卡，選項整列可點，字級比一般表單大（受眾五十歲以上） */
+  :root {
+    --bg:#fdfbf7; --fg:#3a3a32; --muted:#6b6b5e; --surface:#ffffff; --line:rgba(45,74,34,.16);
+    --forest:#2d4a22; --forest-mid:#4a7c3f; --forest-light:#7ab648; --cream:#f5f0e8; --sun:#f5a623;
+    --on-bg:#eaf3e2; --on-line:#7ab648; --err:#9b2c2c; --shadow:0 2px 12px rgba(45,74,34,.08);
+    --font-sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#131813; --fg:#ebe7da; --muted:#a6ab9b; --surface:#1d241e; --line:rgba(235,231,218,.14);
+    --forest:#dfe9d3; --cream:#1f2a1f; --on-bg:#2c4a2a; --err:#f0a0a0; --shadow:0 2px 12px rgba(0,0,0,.3); color-scheme:dark } }
+  :root[data-theme="dark"] {
+    --bg:#131813; --fg:#ebe7da; --muted:#a6ab9b; --surface:#1d241e; --line:rgba(235,231,218,.14);
+    --forest:#dfe9d3; --cream:#1f2a1f; --on-bg:#2c4a2a; --err:#f0a0a0; --shadow:0 2px 12px rgba(0,0,0,.3); color-scheme:dark }
+
+  * { box-sizing:border-box }
+  html, body { margin:0 }
+  body { background:var(--bg); color:var(--fg); font-family:var(--font-sans); font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased }
+  .page { max-width:560px; margin:0 auto; padding-block:16px 48px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); display:flex; flex-direction:column; gap:16px }
+  header.top { display:flex; align-items:center; gap:12px }
+  header.top img { width:52px; height:52px; border-radius:12px; flex:none; object-fit:cover }
+  header.top .org { margin:0; font-size:13px; letter-spacing:.08em; color:var(--muted) }
+  header.top h1 { margin:2px 0 0; font-size:21px; font-weight:700; letter-spacing:.03em; line-height:1.4; color:var(--forest); text-wrap:balance }
+  .intro { background:var(--cream); border-radius:14px; padding:14px 16px }
+  .intro p { margin:0 0 8px } .intro p:last-child { margin:0 }
+  .q { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:var(--shadow); margin:0; min-width:0 }
+  .q.bad { border-color:var(--err) }
+  .q legend, .q .t { padding:0; font-size:18px; font-weight:700; color:var(--forest); line-height:1.5; display:block; width:100% }
+  .q .num { color:var(--forest-mid); margin-right:6px; font-variant-numeric:tabular-nums }
+  .q .req { color:var(--err); margin-left:4px; font-weight:500; font-size:14px }
+  .q .help { margin:4px 0 0; font-size:14px; color:var(--muted) }
+  .q .msg { margin:8px 0 0; font-size:14px; color:var(--err); display:none }
+  .q.bad .msg { display:block }
+  .opts { display:flex; flex-direction:column; gap:8px; margin-top:12px }
+  .opt { display:flex; align-items:center; gap:12px; min-height:50px; padding:10px 14px; border:1px solid var(--line); border-radius:12px; cursor:pointer; background:var(--surface); -webkit-tap-highlight-color:transparent }
+  .opt input { width:22px; height:22px; flex:none; accent-color:var(--forest-mid); margin:0 }
+  .opt span { min-width:0; overflow-wrap:anywhere }
+  .opt:has(input:checked) { background:var(--on-bg); border-color:var(--on-line) }
+  .opt:has(input:disabled) { opacity:.5; cursor:not-allowed }
+  .opt:has(input:focus-visible) { outline:2px solid var(--sun); outline-offset:2px }
+  .otherText, textarea { width:100%; font:inherit; font-size:17px; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--fg) }
+  textarea { margin-top:12px; min-height:92px; resize:vertical }
+  .otherText { margin-top:8px }
+  .otherText:focus-visible, textarea:focus-visible { outline:2px solid var(--sun); outline-offset:2px }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden }
+  .send { font:inherit; font-size:18px; font-weight:700; letter-spacing:.2em; min-height:54px; border-radius:14px; border:0; background:var(--forest-mid); color:#fff; cursor:pointer }
+  .send[disabled] { opacity:.6; cursor:wait }
+  .send:focus-visible { outline:2px solid var(--sun); outline-offset:2px }
+  .notice { border-radius:12px; padding:12px 14px; font-size:15px; background:#fff4dc; color:#6b4a00; border:1px solid #f1d28a }
+  :root[data-theme="dark"] .notice { background:#3a2f12; color:#f1d28a; border-color:#6b4a00 }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .notice { background:#3a2f12; color:#f1d28a; border-color:#6b4a00 } }
+  .done { background:var(--on-bg); border:1px solid var(--on-line); border-radius:14px; padding:22px 18px; text-align:center }
+  .done h2 { margin:0 0 8px; font-size:22px; color:var(--forest) }
+  .done p { margin:0 0 14px }
+  .share { font:inherit; font-size:16px; font-weight:500; padding:10px 18px; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--fg); cursor:pointer }
+  footer.foot { font-size:12px; color:var(--muted); text-align:center }
+  footer.foot a { color:inherit }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <img src="../assets/logo.jpg" alt="全人健康自主管理推廣協會 標誌">
+    <div>
+      <p class="org">全人健康自主管理推廣協會</p>
+      <h1 id="title">問卷</h1>
+    </div>
+  </header>
+
+  <div class="intro" id="intro"></div>
+  <div class="notice" id="closed" hidden>這份問卷已經截止，謝謝您。</div>
+
+  <form id="form" novalidate style="display:flex;flex-direction:column;gap:16px">
+    <div id="questions" style="display:flex;flex-direction:column;gap:16px"></div>
+    <div class="hp" aria-hidden="true"><label>請勿填寫<input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="notice" id="err" hidden role="alert"></div>
+    <button type="submit" class="send" id="send">送出</button>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <h2>已收到</h2>
+    <p id="thanks"></p>
+    <button type="button" class="share" id="share">複製問卷連結，轉給朋友</button>
+  </div>
+
+  <footer class="foot"><a href="../">回協會官網</a></footer>
+</div>
+
+<script src="config.js?v=20261208"></script>
+<script>
+(function () {
+  var CFG = window.SURVEY_CONFIG || {};
+  var QS = CFG.questions || [];
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  var OTHER = "其他";
+
+  document.title = CFG.title || "問卷";
+  $("title").textContent = CFG.title || "問卷";
+  (CFG.intro || []).forEach(function (p) { $("intro").appendChild(el("p", "", p)); });
+  $("thanks").textContent = CFG.thanks || "謝謝您。";
+
+  if (CFG.closesAt && Date.now() > Date.parse(CFG.closesAt)) {
+    $("closed").hidden = false; $("form").style.display = "none"; return;
+  }
+
+  // 來源管道：網址 ?src=xxx（只取英數與 - _，最多 40 字）
+  var src = "";
+  try { src = (new URLSearchParams(location.search).get("src") || "").replace(/[^\w-]/g, "").slice(0, 40); } catch (e) {}
+
+  QS.forEach(function (q, i) {
+    var box = el(q.type === "text" ? "div" : "fieldset", "q"); box.id = "q-" + q.id;
+    var t = el(q.type === "text" ? "label" : "legend", q.type === "text" ? "t" : "");
+    if (q.type === "text") t.htmlFor = "in-" + q.id;
+    t.appendChild(el("span", "num", (i + 1) + "."));
+    t.appendChild(document.createTextNode(q.title));
+    if (q.required) t.appendChild(el("span", "req", "必填"));
+    box.appendChild(t);
+    var help = q.help || (q.max ? "最多選 " + q.max + " 項。" : "");
+    if (help) box.appendChild(el("p", "help", help));
+
+    if (q.type === "text") {
+      var ta = el("textarea"); ta.id = "in-" + q.id; ta.maxLength = 300; ta.placeholder = q.placeholder || "";
+      box.appendChild(ta);
+    } else {
+      var opts = el("div", "opts");
+      var list = q.options.slice();
+      if (q.other) list.push(OTHER);
+      if (q.none) list.push(q.none);
+      list.forEach(function (o) {
+        var lab = el("label", "opt");
+        var inp = el("input"); inp.type = q.type === "single" ? "radio" : "checkbox"; inp.name = q.id; inp.value = o;
+        lab.appendChild(inp); lab.appendChild(el("span", "", o)); opts.appendChild(lab);
+      });
+      box.appendChild(opts);
+      if (q.other) {
+        var ot = el("input", "otherText"); ot.type = "text"; ot.maxLength = 100; ot.placeholder = "請寫下來"; ot.hidden = true;
+        ot.setAttribute("aria-label", q.title + "（其他）");
+        box.appendChild(ot);
+      }
+      box.addEventListener("change", function () { sync(q, box); });
+    }
+    box.appendChild(el("p", "msg", ""));
+    $("questions").appendChild(box);
+  });
+
+  function checked(box) { return [].slice.call(box.querySelectorAll("input:checked")).map(function (x) { return x.value; }); }
+
+  // 選「都沒有」就清掉其他選項；選滿上限就鎖住沒選的；勾「其他」才顯示填寫欄
+  function sync(q, box) {
+    var inputs = [].slice.call(box.querySelectorAll('input[type="checkbox"], input[type="radio"]'));
+    var vals = checked(box);
+    if (q.type === "multi") {
+      var noneOn = q.none && vals.indexOf(q.none) >= 0;
+      inputs.forEach(function (x) {
+        if (noneOn && x.value !== q.none) { x.checked = false; x.disabled = true; }
+        else if (!noneOn) {
+          var full = q.max && vals.length >= q.max;
+          x.disabled = !!(full && !x.checked && x.value !== q.none);
+        }
+      });
+      vals = checked(box);
+    }
+    var ot = box.querySelector(".otherText");
+    if (ot) { ot.hidden = vals.indexOf(OTHER) < 0; if (!ot.hidden && !ot.value) ot.focus(); }
+    box.classList.remove("bad");
+  }
+
+  function collect() {
+    var answers = {}, firstBad = null;
+    QS.forEach(function (q) {
+      var box = $("q-" + q.id), v, empty;
+      if (q.type === "text") { v = box.querySelector("textarea").value.trim(); empty = !v; }
+      else {
+        var vals = checked(box), ot = box.querySelector(".otherText");
+        vals = vals.map(function (x) { return x === OTHER ? (ot && ot.value.trim() ? "其他：" + ot.value.trim() : OTHER) : x; });
+        v = q.type === "single" ? (vals[0] || "") : vals; empty = !vals.length;
+      }
+      var bad = q.required && empty;
+      box.classList.toggle("bad", !!bad);
+      if (bad) { box.querySelector(".msg").textContent = "這一題請幫忙作答。"; if (!firstBad) firstBad = box; }
+      answers[q.id] = v;
+    });
+    return { answers: answers, firstBad: firstBad };
+  }
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var c = collect(), err = $("err"), btn = $("send");
+    err.hidden = true;
+    if (c.firstBad) { c.firstBad.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    btn.disabled = true; btn.textContent = "送出中…";
+    // Content-Type 用 text/plain，瀏覽器不會先送預檢請求，Apps Script 才收得到
+    fetch(CFG.scriptUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ survey: CFG.id, src: src, website: $("website").value, answers: c.answers })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok) throw new Error((j && j.error) || "送出失敗");
+      $("form").style.display = "none"; $("intro").hidden = true; $("done").hidden = false;
+      $("done").scrollIntoView({ block: "center" });
+    }).catch(function (e2) {
+      err.textContent = "沒有送出成功，請再按一次送出。（" + (e2 && e2.message || "連線問題") + "）";
+      err.hidden = false; btn.disabled = false; btn.textContent = "送出";
+    });
+  });
+
+  $("share").addEventListener("click", function () {
+    var url = location.origin + location.pathname, b = $("share");
+    var ok = function () { b.textContent = "已複製連結"; };
+    if (navigator.share) { navigator.share({ title: CFG.title, url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) { navigator.clipboard.writeText(url).then(ok, function () { b.textContent = url; }); }
+    else { b.textContent = url; }
+  });
+})();
+</script>
+</body>
+</html>
